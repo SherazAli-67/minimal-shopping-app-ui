@@ -1,0 +1,41 @@
+The code must be pushed to GitHub in stages below
+
+1. Dependencies and assets
+Add provider and flutter_svg to pubspec.yaml; register assets/images/ and assets/svgs/
+Download Figma MCP assets (product PNGs, promo bag, category/heart/menu/back/wave SVGs) into assets/images/ and assets/svgs/
+Extend lib/core/asset_res.dart in the guideline format (_imagesPath / _svgsPath + consts);
+
+2. Foundations
+Create/fill:
+lib/constants/number_constant.dart
+lib/constants/string_const.dart
+lib/core/app_colors.dart
+lib/core/app_textstyles.dart — FontFamily(assets/fonts) styles matching design weights/sizes
+
+3. Models + dummy data
+Under lib/core/models/:
+All the possible models based on the data from the Figma content
+Populate lists in lib/core/app_data.dart from the Figma content
+
+4. Shared widgets only (multi-screen)
+lib/presentation/widgets/:
+
+5. Routing shell (Skip this guideline if the design does not have any BottomNavigationShell
+Update lib/routing/router.dart:
+StatefulShellRoute.indexedStack (or equivalent)
+Bottom nav icons tint active tab
+NamedRoutes.routeName with extra/pathParam e.g product id;
+Keep initialLocation on home
+
+6. Implement the Screens one by one
+
+
+Note: As the each stage gets completed the code should be added, commit and pushed to the GitHub. Each commit should have message such as
+
+1. Fintech App - Dependencies and Assets set
+2. Fintech App - Foundations/Design tokens set
+3. Fintech App - Models and Data Set
+4. Fintech App - Shared widgets Set
+5. Fintech App - Navigation Routing Shell set
+6. Fintech App - Home Screen set (Not all the screens should be committed at the same but one by one)
+
