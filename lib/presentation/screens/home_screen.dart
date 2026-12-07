@@ -30,7 +30,7 @@ class HomeScreen extends StatelessWidget {
               spacing: 10,
               children: [
                 Column(
-                  spacing: 10,
+                  spacing: 20,
                   children: [
                     _buildSearchRow(),
                     _buildCategoryTabs(),
@@ -62,7 +62,7 @@ class HomeScreen extends StatelessWidget {
             child: Row(
               spacing: 8,
               children: [
-                SvgPicture.asset(AssetRes.icSearch, colorFilter: .mode(AppColors.textMuted, .srcIn),),
+                SvgPicture.asset(AssetRes.icSearch),
                 Text(StringConst.searchHint, style: AppTextStyles.searchHint,),
               ],
             ),
@@ -96,7 +96,9 @@ class HomeScreen extends StatelessWidget {
   Widget _buildCategoryChip({required CategoryModel category, required bool isSelected, required VoidCallback onTap}) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
+      child: AnimatedContainer(
+        duration: Duration(milliseconds: NumberConstant.animNormal),
+        curve: Curves.easeOut,
         decoration: BoxDecoration(
           color: isSelected ? AppColors.chipSelected : AppColors.surface,
           borderRadius: .circular(NumberConstant.chipRadius),
@@ -106,8 +108,19 @@ class HomeScreen extends StatelessWidget {
         child: Row(
           spacing: 5,
           children: [
-            if (category.iconPath != null) SvgPicture.asset(category.iconPath!, colorFilter: .mode(isSelected ? AppColors.textPrimary : AppColors.textTertiary, .srcIn),),
-            Text(category.name, style: isSelected ? AppTextStyles.categorySelected : AppTextStyles.category,),
+            if (category.iconPath != null)
+              AnimatedScale(
+                scale: isSelected ? 1.08 : 1,
+                duration: Duration(milliseconds: NumberConstant.animFast),
+                curve: Curves.easeOut,
+                child: SvgPicture.asset(category.iconPath!, colorFilter: .mode(isSelected ? AppColors.textPrimary : AppColors.textTertiary, .srcIn),),
+              ),
+            AnimatedDefaultTextStyle(
+              duration: Duration(milliseconds: NumberConstant.animNormal),
+              curve: Curves.easeOut,
+              style: isSelected ? AppTextStyles.categorySelected : AppTextStyles.category,
+              child: Text(category.name),
+            ),
           ],
         ),
       ),
@@ -115,6 +128,7 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _buildProductGrid(BuildContext context) {
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
     return GridView.builder(
       padding: .only(bottom: 16),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -126,9 +140,14 @@ class HomeScreen extends StatelessWidget {
       itemCount: AppData.products.length,
       itemBuilder: (context, index) {
         final product = AppData.products[index];
-        return ProductCard(
+        final card = ProductCard(
           product: product,
           onTap: () => context.push(NamedRoutes.productDetails.routeName.replaceFirst(':id', product.id)),
+        );
+        if (reduceMotion) return card;
+        return _StaggeredFadeSlide(
+          delay: Duration(milliseconds: index * NumberConstant.animStagger),
+          child: card,
         );
       },
     );
@@ -147,42 +166,124 @@ class HomeScreen extends StatelessWidget {
         child: Row(
           mainAxisAlignment: .spaceBetween,
           children: [
-            _buildNavCircle(icon: AssetRes.icCart, onTap: () => context.push(NamedRoutes.cart.routeName),),
+            _PressableScale(
+              onTap: () => context.push(NamedRoutes.cart.routeName),
+              child: _buildNavCircle(icon: AssetRes.icCart,),
+            ),
             _buildShopNowButton(),
-            _buildNavCircle(icon: AssetRes.icFavorite,),
-            _buildNavCircle(icon: AssetRes.icProfile,),
+            _PressableScale(child: _buildNavCircle(icon: AssetRes.icFavorite,),),
+            _PressableScale(child: _buildNavCircle(icon: AssetRes.icProfile,),),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildNavCircle({required String icon, VoidCallback? onTap}) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        decoration: BoxDecoration(color: AppColors.cardElevated, shape: .circle,),
-        padding: .all(NumberConstant.bottomNavIconPadding),
-        child: SvgPicture.asset(icon, colorFilter: .mode(AppColors.white, .srcIn),),
-      ),
+  Widget _buildNavCircle({required String icon}) {
+    return Container(
+      decoration: BoxDecoration(color: AppColors.cardElevated, shape: .circle,),
+      padding: .all(NumberConstant.bottomNavIconPadding),
+      child: SvgPicture.asset(icon, colorFilter: .mode(AppColors.white, .srcIn),),
     );
   }
 
   Widget _buildShopNowButton() {
-    return Container(
-      decoration: BoxDecoration(color: AppColors.cardElevated, borderRadius: .circular(NumberConstant.searchBarRadius),),
-      child: Row(
-        children: [
-          Container(
-            decoration: BoxDecoration(color: AppColors.accent, shape: .circle,),
-            padding: .all(NumberConstant.bottomNavIconPadding),
-            child: SvgPicture.asset(AssetRes.icShopBag, colorFilter: .mode(AppColors.white, .srcIn),),
-          ),
-          Padding(
-            padding: .only(left: 6, right: 16),
-            child: Text(StringConst.shopNow, style: AppTextStyles.navLabel,),
-          ),
-        ],
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0.94, end: 1),
+      duration: Duration(milliseconds: NumberConstant.animSlow),
+      curve: Curves.easeOutBack,
+      builder: (context, scale, child) => Transform.scale(scale: scale, child: child),
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppColors.cardElevated,
+          borderRadius: .circular(NumberConstant.searchBarRadius),
+          boxShadow: [BoxShadow(color: AppColors.accent.withValues(alpha: 0.25), blurRadius: 12),],
+        ),
+        child: Row(
+          children: [
+            Container(
+              decoration: BoxDecoration(color: AppColors.accent, shape: .circle,),
+              padding: .all(NumberConstant.bottomNavIconPadding),
+              child: SvgPicture.asset(AssetRes.icShopBag, colorFilter: .mode(AppColors.white, .srcIn),),
+            ),
+            Padding(
+              padding: .only(left: 6, right: 16),
+              child: Text(StringConst.shopNow, style: AppTextStyles.navLabel,),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _StaggeredFadeSlide extends StatefulWidget {
+  final Widget child;
+  final Duration delay;
+
+  const _StaggeredFadeSlide({required this.child, required this.delay});
+
+  @override
+  State<_StaggeredFadeSlide> createState() => _StaggeredFadeSlideState();
+}
+
+class _StaggeredFadeSlideState extends State<_StaggeredFadeSlide> with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _fade;
+  late final Animation<Offset> _slide;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: NumberConstant.animNormal));
+    _fade = CurvedAnimation(parent: _controller, curve: Curves.easeOut);
+    _slide = Tween(begin: const Offset(0, 0.08), end: Offset.zero).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
+    Future.delayed(widget.delay, () {
+      if (mounted) _controller.forward();
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FadeTransition(
+      opacity: _fade,
+      child: SlideTransition(position: _slide, child: widget.child),
+    );
+  }
+}
+
+class _PressableScale extends StatefulWidget {
+  final Widget child;
+  final VoidCallback? onTap;
+
+  const _PressableScale({required this.child, this.onTap});
+
+  @override
+  State<_PressableScale> createState() => _PressableScaleState();
+}
+
+class _PressableScaleState extends State<_PressableScale> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    return GestureDetector(
+      onTapDown: (_) => setState(() => _pressed = true),
+      onTapCancel: () => setState(() => _pressed = false),
+      onTapUp: (_) => setState(() => _pressed = false),
+      onTap: widget.onTap,
+      child: AnimatedScale(
+        scale: _pressed && !reduceMotion ? NumberConstant.pressScale : 1,
+        duration: Duration(milliseconds: NumberConstant.animFast),
+        curve: Curves.easeOut,
+        child: widget.child,
       ),
     );
   }

@@ -5,8 +5,8 @@ class AppTextStyles {
   static const _fontFamily = 'Inter';
 
   static const searchHint = TextStyle(fontFamily: _fontFamily, fontWeight: .w500, fontSize: 16, color: AppColors.textMuted);
-  static const category = TextStyle(fontFamily: _fontFamily, fontWeight: .w500, fontSize: 18, color: AppColors.textTertiary);
-  static const categorySelected = TextStyle(fontFamily: _fontFamily, fontWeight: .w500, fontSize: 18, color: AppColors.textPrimary);
+  static const category = TextStyle(fontFamily: _fontFamily, fontWeight: .w500, fontSize: 14, color: AppColors.textTertiary);
+  static const categorySelected = TextStyle(fontFamily: _fontFamily, fontWeight: .w500, fontSize: 14, color: AppColors.textPrimary);
   static const sectionTitle = TextStyle(fontFamily: _fontFamily, fontWeight: .w600, fontSize: 22, color: AppColors.textPrimary);
   static const sectionTitleSmall = TextStyle(fontFamily: _fontFamily, fontWeight: .w600, fontSize: 20, color: AppColors.textPrimary);
   static const seeAll = TextStyle(fontFamily: _fontFamily, fontWeight: .w400, fontSize: 15, color: AppColors.textSecondary);

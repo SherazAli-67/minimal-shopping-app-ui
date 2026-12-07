@@ -230,47 +230,52 @@ class ProductDetailsScreen extends StatelessWidget {
   Widget _buildBottomActions(BuildContext context) {
     return SafeArea(
       top: false,
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppColors.card,
-          boxShadow: [BoxShadow(color: AppColors.white.withValues(alpha: 0.12), blurRadius: 24),],
-        ),
-        padding: .fromLTRB(NumberConstant.horizontalPadding, 16, NumberConstant.horizontalPadding, 16),
-        child: Row(
-          spacing: 16,
-          children: [
-            Expanded(
-              child: GestureDetector(
-                onTap: () => context.push(NamedRoutes.cart.routeName),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: AppColors.buttonSecondary,
-                    borderRadius: .circular(NumberConstant.buttonRadius),
-                    border: .all(color: AppColors.buttonSecondaryBorder),
-                  ),
-                  padding: .symmetric(vertical: 18),
-                  alignment: .center,
-                  child: Text(StringConst.addToCart, style: AppTextStyles.button,),
-                ),
-              ),
+      child: Column(
+        mainAxisSize: .min,
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              color: AppColors.card,
+              boxShadow: [BoxShadow(color: AppColors.white.withValues(alpha: 0.12), blurRadius: 24),],
             ),
-            Expanded(
-              child: GestureDetector(
-                onTap: () => context.push(NamedRoutes.cart.routeName),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: AppColors.accent,
-                    borderRadius: .circular(NumberConstant.buttonRadius),
-                    border: .all(color: AppColors.accent),
+            padding: .fromLTRB(NumberConstant.horizontalPadding, 16, NumberConstant.horizontalPadding, 16),
+            child: Row(
+              spacing: 16,
+              children: [
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () => context.push(NamedRoutes.cart.routeName),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: AppColors.buttonSecondary,
+                        borderRadius: .circular(NumberConstant.buttonRadius),
+                        border: .all(color: AppColors.buttonSecondaryBorder),
+                      ),
+                      padding: .symmetric(vertical: 18),
+                      alignment: .center,
+                      child: Text(StringConst.addToCart, style: AppTextStyles.button,),
+                    ),
                   ),
-                  padding: .symmetric(vertical: 18),
-                  alignment: .center,
-                  child: Text(StringConst.buyNow, style: AppTextStyles.buttonAccent,),
                 ),
-              ),
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () => context.push(NamedRoutes.cart.routeName),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: AppColors.accent,
+                        borderRadius: .circular(NumberConstant.buttonRadius),
+                        border: .all(color: AppColors.accent),
+                      ),
+                      padding: .symmetric(vertical: 18),
+                      alignment: .center,
+                      child: Text(StringConst.buyNow, style: AppTextStyles.buttonAccent,),
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

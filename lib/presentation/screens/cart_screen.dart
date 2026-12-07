@@ -202,18 +202,23 @@ class CartScreen extends StatelessWidget {
   Widget _buildCheckoutButton() {
     return SafeArea(
       top: false,
-      child: Padding(
-        padding: .fromLTRB(NumberConstant.horizontalPadding, 8, NumberConstant.horizontalPadding, 16),
-        child: Container(
-          decoration: BoxDecoration(
-            color: AppColors.accent,
-            borderRadius: .circular(NumberConstant.buttonRadius),
-            border: .all(color: AppColors.accent),
+      child: Column(
+        mainAxisSize: .min,
+        children: [
+          Padding(
+            padding: .fromLTRB(NumberConstant.horizontalPadding, 8, NumberConstant.horizontalPadding, 16),
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColors.accent,
+                borderRadius: .circular(NumberConstant.buttonRadius),
+                border: .all(color: AppColors.accent),
+              ),
+              padding: .symmetric(vertical: 18),
+              alignment: .center,
+              child: Text(StringConst.secureCheckout, style: AppTextStyles.buttonAccent,),
+            ),
           ),
-          padding: .symmetric(vertical: 18),
-          alignment: .center,
-          child: Text(StringConst.secureCheckout, style: AppTextStyles.buttonAccent,),
-        ),
+        ],
       ),
     );
   }
