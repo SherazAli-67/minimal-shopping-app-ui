@@ -112,7 +112,16 @@ class CartScreen extends StatelessWidget {
                     ),
                     Row(
                       children: [
-                        Expanded(child: Text('\$${item.product.price.toStringAsFixed(2)}', style: AppTextStyles.cartPrice,),),
+                        Expanded(
+                          child: AnimatedSwitcher(
+                            duration: Duration(milliseconds: NumberConstant.animFast),
+                            child: Text(
+                              '\$${(item.product.price * item.quantity).toStringAsFixed(2)}',
+                              key: ValueKey('${item.product.id}-${item.quantity}'),
+                              style: AppTextStyles.cartPrice,
+                            ),
+                          ),
+                        ),
                         _buildQuantityControl(
                           quantity: item.quantity,
                           onDecrease: () => provider.decreaseQuantity(index),
@@ -190,7 +199,7 @@ class CartScreen extends StatelessWidget {
               ],
             ),
           ),
-          _buildSummaryRow(StringConst.orderTotal, '\$${provider.orderTotal.toStringAsFixed(0)}'),
+          _AnimatedAmountRow(label: StringConst.orderTotal, amount: provider.orderTotal,),
           _AnimatedAmountRow(label: StringConst.offer, amount: provider.offerAmount,),
           Divider(color: AppColors.borderLight, height: 1,),
           _AnimatedAmountRow(label: StringConst.total, amount: provider.total, emphasize: true,),
@@ -199,23 +208,19 @@ class CartScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSummaryRow(String label, String value) {
-    return Row(
-      children: [
-        Expanded(child: Text(label, style: AppTextStyles.summaryLabel,),),
-        Text(value, style: AppTextStyles.summaryValue,),
-      ],
-    );
-  }
-
   Widget _buildCheckoutButton() {
     return SafeArea(
       top: false,
-      child: _CtaSlideIn(
-        child: Padding(
-          padding: .fromLTRB(NumberConstant.horizontalPadding, 8, NumberConstant.horizontalPadding, 16),
-          child: _CheckoutButton(),
-        ),
+      child: Column(
+        mainAxisSize: .min,
+        children: [
+          _CtaSlideIn(
+            child: Padding(
+              padding: .fromLTRB(NumberConstant.horizontalPadding, 8, NumberConstant.horizontalPadding, 16),
+              child: _CheckoutButton(),
+            ),
+          ),
+        ],
       ),
     );
   }

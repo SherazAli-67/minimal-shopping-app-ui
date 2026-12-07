@@ -12,9 +12,12 @@ class CartProvider extends ChangeNotifier {
   List<CartItemModel> get items => _items;
   String get promoCode => _promoCode;
   bool get promoApplied => _promoApplied;
-  double get orderTotal => AppData.orderTotal;
-  double get offerAmount => _promoApplied ? AppData.offerAmount : 0;
-  double get total => orderTotal - offerAmount;
+
+  double get orderTotal => _items.fold(0, (sum, item) => sum + item.product.price * item.quantity);
+
+  double get offerAmount => AppData.offerAmount;
+
+  double get total => (orderTotal - offerAmount).clamp(0, double.infinity);
 
   void increaseQuantity(int index) {
     final item = _items[index];
